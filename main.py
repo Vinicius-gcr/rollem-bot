@@ -1,3 +1,4 @@
+import os
 import re
 import secrets
 import discord
@@ -257,6 +258,10 @@ async def on_message(message: discord.Message):
   )
 
 
-client.run(
-    "TOKEN DISCORD AQUI"
-)
+if __name__ == "__main__":
+  token = os.getenv("DISCORD_TOKEN")
+  if not token:
+    raise SystemExit(
+        "Defina a variável de ambiente DISCORD_TOKEN antes de iniciar o bot."
+    )
+  client.run(token)

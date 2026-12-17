@@ -1,56 +1,56 @@
-# Rollem em Python
+# Rollem in Python
 
-Reimplementação independente do bot de dados Rollem para Discord, feita em Python. A partir da análise do comportamento da versão original, o sistema de rolagem foi reproduzido e ganhou alguns extras, como rolagens repetidas, rótulos e resultados direcionados.
+Independent rewrite of the Rollem dice bot for Discord. The rolling behaviour of the original bot was reproduced from how it works in chat, then extended with repeated rolls, labels and forced results.
 
-## Funcionalidades
+## Features
 
-- Rolagem de dados de qualquer tipo (`d4`, `d6`, `d8`, `d10`, `d12`, `d20`, `d100`...).
-- Vários dados na mesma rolagem (`3d8`) e modificadores (`1d20+5`, `2d6-1`).
-- Repetição de uma mesma rolagem (`3#1d20`).
-- Rótulo opcional depois da expressão (`2d6+2 dano`).
-- Vários resultados em uma única mensagem.
-- Resultados extremos (1 e o valor máximo do dado) aparecem em negrito.
-- Comando de barra `/rollem` com instruções.
-- Direcionamento de resultados para você, para outro membro, para um cargo ou para o próximo amigo, com o comando `.set` (veja abaixo).
+- Any dice type: `d4`, `d6`, `d8`, `d10`, `d12`, `d20`, `d100` and others.
+- Several dice in one roll (`3d8`) and modifiers (`1d20+5`, `2d6-1`).
+- Repeat one roll (`3#1d20`).
+- Optional label after the expression (`2d6+2 damage`).
+- Multiple rolls in a single message.
+- Natural 1s and max values are printed in bold.
+- `/rollem` slash command with usage notes.
+- `.set` command to force the next roll for yourself, another member, a role or the next friend.
 
-## Sintaxe
+## Syntax
 
 ```
-[qtd]#[qtd]d[lados][+/-mod] [rótulo]
+[count]#[qty]d[sides][+/-mod] [label]
 ```
 
-| Exemplo | O que faz |
+| Input | Result |
 |---|---|
-| `1d20` | Um dado de 20 lados |
-| `3d8` | Três dados de 8 lados |
-| `1d20+5` | Um d20 com +5 |
-| `2d6-1` | Dois d6 com -1 |
-| `3#1d20` | Rola 1d20 três vezes |
-| `2d6+2 dano` | Rola e mostra o rótulo `dano` |
+| `1d20` | One 20 sided die |
+| `3d8` | Three 8 sided dice |
+| `1d20+5` | One d20 plus 5 |
+| `2d6-1` | Two d6 minus 1 |
+| `3#1d20` | Rolls 1d20 three times |
+| `2d6+2 damage` | Rolls and prints the label `damage` |
 
-Limites: até 100 dados por rolagem, até 20 repetições e dados com no mínimo 2 lados. Expressões fora desses limites são ignoradas.
+Limits: 100 dice per roll, 20 repeats, minimum 2 sides. Expressions outside these bounds are ignored.
 
-## Comando `.set`
+## The `.set` command
 
-O `.set` pré-configura o resultado da próxima rolagem de um alvo. A mensagem do comando é apagada quando possível.
+`.set` stores a forced result for the next matching roll. The command message is deleted when the bot has permission to do it.
 
-| Comando | Efeito |
+| Command | Effect |
 |---|---|
-| `.set 20` | Total da sua próxima rolagem vira 20 (qualquer dado) |
-| `.set d20 20` | Sua próxima rolagem de d20 vira 20 |
-| `.set amigo 1` | A próxima rolagem de qualquer outra pessoa |
-| `.set @Usuario 20` | A próxima rolagem do usuário marcado |
-| `.set @Cargo 20` | A próxima rolagem de quem tem o cargo marcado |
-| `.set off` | Desativa tudo |
+| `.set 20` | Your next roll totals 20, any dice type |
+| `.set d20 20` | Your next d20 comes up 20 |
+| `.set amigo 1` | Next roll by anybody else |
+| `.set @User 20` | Next roll by the mentioned user |
+| `.set @Role 20` | Next roll by a member with the mentioned role |
+| `.set off` | Clears every stored result |
 
-Quando a quantidade de dados é informada, dá para passar um valor para cada dado: `.set d6 4 5 6` deixa os próximos `3d6` com 4, 5 e 6. A configuração vale para a primeira rolagem que se encaixar nas condições e é removida depois de usada.
+When the dice count is given you can set one value per die, so `.set d6 4 5 6` turns the next `3d6` into 4, 5 and 6. A stored result applies to the first roll that matches and is then removed.
 
-## Requisitos
+## Requirements
 
-- Python 3.10 ou superior
-- Um bot criado no [Discord Developer Portal](https://discord.com/developers/applications) com a permissão de leitura de mensagens (Message Content Intent) ativada
+- Python 3.10 or newer
+- A bot in the [Discord Developer Portal](https://discord.com/developers/applications) with the Message Content Intent enabled
 
-## Como executar
+## Running it
 
 ```bash
 git clone https://github.com/Vinicius-gcr/rollem-bot.git
@@ -58,29 +58,27 @@ cd rollem-bot
 pip install -r requirements.txt
 ```
 
-Defina o token do bot na variável de ambiente `DISCORD_TOKEN`:
-
-Linux/macOS:
+Linux and macOS:
 
 ```bash
-export DISCORD_TOKEN="seu_token_aqui"
+export DISCORD_TOKEN="your_token"
 python main.py
 ```
 
-Windows (PowerShell):
+Windows PowerShell:
 
 ```powershell
-$env:DISCORD_TOKEN="seu_token_aqui"
+$env:DISCORD_TOKEN="your_token"
 python main.py
 ```
 
-## Estrutura
+## Files
 
 ```
-main.py            # interpretação das expressões, rolagem e resposta no Discord
-requirements.txt   # dependências
+main.py            # expression parsing, rolling and the Discord reply
+requirements.txt   # dependencies
 ```
 
-## Aviso
+## Note
 
-Projeto independente, feito para estudo e prática de Python, lógica de programação e integração com a API do Discord. Não é oficial e não tem vínculo com os desenvolvedores do Rollem original.
+Study project for Python, game logic and the Discord API. It is not official and has no connection to the people who made the original Rollem.

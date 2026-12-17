@@ -1,4 +1,4 @@
-# Rollem — reimplementação em Python
+# Rollem em Python
 
 Reimplementação independente do bot de dados Rollem para Discord, feita em Python. A partir da análise do comportamento da versão original, o sistema de rolagem foi reproduzido e ganhou alguns extras, como rolagens repetidas, rótulos e resultados direcionados.
 
@@ -53,8 +53,8 @@ Quando a quantidade de dados é informada, dá para passar um valor para cada da
 ## Como executar
 
 ```bash
-git clone https://github.com/Vinicius-gcr/rollem-discord-reimplementation.git
-cd rollem-discord-reimplementation
+git clone https://github.com/Vinicius-gcr/rollem-bot.git
+cd rollem-bot
 pip install -r requirements.txt
 ```
 

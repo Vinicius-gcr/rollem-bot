@@ -29,6 +29,9 @@ BOTS = [
     },
 ]
 
+if os.environ.get("ENABLE_MUSIC", "0") != "1":
+    BOTS = [bot for bot in BOTS if bot["name"] != "music"]
+
 stop_event = threading.Event()
 children = []
 children_lock = threading.Lock()

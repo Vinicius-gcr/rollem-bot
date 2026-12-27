@@ -33,15 +33,25 @@ stop_event = threading.Event()
 children = []
 children_lock = threading.Lock()
 bot_state = {bot["name"]: "starting" for bot in BOTS}
+urobot = {"count": 0, "last": None}
 
 
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
+        ua = (self.headers.get("User-Agent") or "").lower()
+        if "uptimerobot" in ua:
+            with children_lock:
+                urobot["count"] += 1
+                urobot["last"] = time.time()
         if self.path.startswith("/status"):
             body = json.dumps(
                 {
                     "uptime_seconds": int(time.time() - STARTED_AT),
                     "bots": bot_state,
+                    "urobot_pings": urobot["count"],
+                    "urobot_last_ping_seconds_ago": (
+                        int(time.time() - urobot["last"]) if urobot["last"] else None
+                    ),
                 }
             ).encode()
             content_type = "application/json"

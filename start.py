@@ -1,3 +1,4 @@
+import json
 import os
 import shutil
 import signal
@@ -9,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 PORT = int(os.environ.get("PORT", "10000"))
 BOTS_DIR = "/bots"
+STARTED_AT = time.time()
 
 BOTS = [
     {
@@ -30,13 +32,24 @@ BOTS = [
 stop_event = threading.Event()
 children = []
 children_lock = threading.Lock()
+bot_state = {bot["name"]: "starting" for bot in BOTS}
 
 
 class HealthHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = b"ok"
+        if self.path.startswith("/status"):
+            body = json.dumps(
+                {
+                    "uptime_seconds": int(time.time() - STARTED_AT),
+                    "bots": bot_state,
+                }
+            ).encode()
+            content_type = "application/json"
+        else:
+            body = b"ok"
+            content_type = "text/plain"
         self.send_response(200)
-        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -91,6 +104,7 @@ def supervise(bot, dest):
     env["PYTHONUNBUFFERED"] = "1"
     while not stop_event.is_set():
         proc = subprocess.Popen([sys.executable, "main.py"], cwd=dest, env=env)
+        bot_state[bot["name"]] = "running"
         with children_lock:
             children.append(proc)
         code = proc.wait()
@@ -99,6 +113,7 @@ def supervise(bot, dest):
                 children.remove(proc)
         if stop_event.is_set():
             break
+        bot_state[bot["name"]] = "restarting"
         print(f"[deploy] {bot['name']} saiu com codigo {code}; reiniciando em 5s", flush=True)
         stop_event.wait(5)
 
